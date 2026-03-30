@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level Menu: SEHATKAN SIMRS -->
+    <menuitem id="menu_simkes_root"
+              name="SEHATKAN SIMRS"
+              sequence="1"
+              web_icon="simkes_core,static/description/icon.png"/>
+
+    <!-- ======================== -->
+    <!-- Menu: Pendaftaran -->
+    <!-- ======================== -->
+    <menuitem id="menu_pendaftaran"
+              name="Pendaftaran"
+              parent="menu_simkes_root"
+              sequence="10"/>
+
+    <menuitem id="menu_pasien"
+              name="Data Pasien"
+              parent="menu_pendaftaran"
+              action="action_patient_list"
+              sequence="1"/>
+
+    <menuitem id="menu_dokter"
+              name="Data Dokter"
+              parent="menu_pendaftaran"
+              action="action_doctor_list"
+              sequence="2"/>
+
+    <menuitem id="menu_antrian_hari_ini"
+              name="Antrian Hari Ini"
+              parent="menu_pendaftaran"
+              action="action_queue_today"
+              sequence="3"/>
+
+    <menuitem id="menu_antrian_semua"
+              name="Semua Antrian"
+              parent="menu_pendaftaran"
+              action="action_queue_all"
+              sequence="4"/>
+
+    <!-- ======================== -->
+    <!-- Menu: Rekam Medis -->
+    <!-- ======================== -->
+    <menuitem id="menu_rekam_medis"
+              name="Rekam Medis"
+              parent="menu_simkes_root"
+              sequence="20"/>
+
+    <menuitem id="menu_rekam_medis_list"
+              name="Rekam Medis Pasien"
+              parent="menu_rekam_medis"
+              action="action_medical_record"
+              sequence="1"/>
+
+    <!-- ======================== -->
+    <!-- Menu: Farmasi -->
+    <!-- ======================== -->
+    <menuitem id="menu_farmasi"
+              name="Farmasi"
+              parent="menu_simkes_root"
+              sequence="30"/>
+
+    <menuitem id="menu_antrian_farmasi"
+              name="Antrian Farmasi"
+              parent="menu_farmasi"
+              action="action_prescription_pharmacy"
+              sequence="1"/>
+
+    <menuitem id="menu_semua_resep"
+              name="Semua Resep"
+              parent="menu_farmasi"
+              action="action_prescription_all"
+              sequence="2"/>
+
+    <!-- ======================== -->
+    <!-- Menu: Dashboard -->
+    <!-- ======================== -->
+    <menuitem id="menu_dashboard"
+              name="Dashboard"
+              parent="menu_simkes_root"
+              sequence="90"/>
+
+    <menuitem id="menu_dashboard_kpi"
+              name="Dashboard KPI"
+              parent="menu_dashboard"
+              action="action_simkes_dashboard"
+              sequence="1"/>
+
+</odoo>

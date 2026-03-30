@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dashboard Action -->
+    <record id="action_simkes_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard SIMRS</field>
+        <field name="res_model">simkes.queue.ticket</field>
+        <field name="view_mode">graph,pivot,tree</field>
+        <field name="context">{'search_default_filter_today': 1}</field>
+    </record>
+
+    <!-- Graph View: Kunjungan per Poli -->
+    <record id="view_queue_graph" model="ir.ui.view">
+        <field name="name">simkes.queue.ticket.graph</field>
+        <field name="model">simkes.queue.ticket</field>
+        <field name="arch" type="xml">
+            <graph string="Kunjungan per Poli" type="bar">
+                <field name="poli" type="row"/>
+                <field name="queue_number" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View: Kunjungan -->
+    <record id="view_queue_pivot" model="ir.ui.view">
+        <field name="name">simkes.queue.ticket.pivot</field>
+        <field name="model">simkes.queue.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Kunjungan">
+                <field name="date" type="row" interval="day"/>
+                <field name="poli" type="col"/>
+                <field name="queue_number" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+</odoo>

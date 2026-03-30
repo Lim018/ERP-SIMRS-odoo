@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Poli data is defined as selection field in queue_ticket model -->
+        <!-- This file serves as placeholder for future poli expansion -->
+    </data>
+</odoo>

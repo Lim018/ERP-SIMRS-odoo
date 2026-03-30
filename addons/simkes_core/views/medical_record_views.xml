@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form View: Rekam Medis -->
+    <record id="view_medical_record_form" model="ir.ui.view">
+        <field name="name">simkes.medical.record.form</field>
+        <field name="model">simkes.medical.record</field>
+        <field name="arch" type="xml">
+            <form string="Rekam Medis Elektronik">
+                <header>
+                    <button name="action_start_exam" type="object"
+                            string="Mulai Pemeriksaan" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_create_sale_order" type="object"
+                            string="Buat Invoice / Billing" class="btn-warning"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_done" type="object"
+                            string="Selesai Pemeriksaan" class="btn-success"
+                            invisible="state != 'in_progress'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Info Kunjungan">
+                            <field name="patient_id"/>
+                            <field name="doctor_id"/>
+                            <field name="date"/>
+                            <field name="poli"/>
+                            <field name="queue_id"/>
+                        </group>
+                        <group string="Billing">
+                            <field name="sale_order_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="SOAP" name="soap">
+                            <group>
+                                <group>
+                                    <field name="subjective" placeholder="Keluhan pasien...&#10;Contoh: Demam 3 hari, batuk, pilek"/>
+                                </group>
+                                <group>
+                                    <field name="objective" placeholder="Hasil pemeriksaan fisik...&#10;Contoh: TD 120/80, Suhu 38.5°C, RR 20x/mnt"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="assessment" placeholder="Diagnosis / ICD-10...&#10;Contoh: J06.9 - ISPA (Infeksi Saluran Pernapasan Akut)"/>
+                                </group>
+                                <group>
+                                    <field name="plan" placeholder="Rencana tindakan dan terapi...&#10;Contoh: Terapi simptomatis, antibiotik oral, kontrol 3 hari"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Tindakan Medis" name="actions">
+                            <field name="action_line_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Resep Obat" name="prescriptions">
+                            <field name="prescription_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="dosage"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'confirmed'"
+                                           decoration-success="state == 'dispensed'"
+                                           decoration-muted="state == 'cancelled'"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View: Rekam Medis -->
+    <record id="view_medical_record_tree" model="ir.ui.view">
+        <field name="name">simkes.medical.record.tree</field>
+        <field name="model">simkes.medical.record</field>
+        <field name="arch" type="xml">
+            <tree string="Rekam Medis"
+                  decoration-info="state == 'in_progress'"
+                  decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="poli"/>
+                <field name="assessment"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'in_progress'"
+                       decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View: Rekam Medis -->
+    <record id="view_medical_record_search" model="ir.ui.view">
+        <field name="name">simkes.medical.record.search</field>
+        <field name="model">simkes.medical.record</field>
+        <field name="arch" type="xml">
+            <search string="Cari Rekam Medis">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="assessment" string="Diagnosis"/>
+                <filter name="filter_today" string="Hari Ini"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_in_progress" string="Dalam Pemeriksaan"
+                        domain="[('state', '=', 'in_progress')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_doctor" string="Dokter" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_poli" string="Poli" context="{'group_by': 'poli'}"/>
+                    <filter name="group_date" string="Tanggal" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action: Rekam Medis -->
+    <record id="action_medical_record" model="ir.actions.act_window">
+        <field name="name">Rekam Medis</field>
+        <field name="res_model">simkes.medical.record</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

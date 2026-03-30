@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form View: Antrian -->
+    <record id="view_queue_ticket_form" model="ir.ui.view">
+        <field name="name">simkes.queue.ticket.form</field>
+        <field name="model">simkes.queue.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Tiket Antrian">
+                <header>
+                    <button name="action_confirm" type="object" string="Konfirmasi Antrian"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Mulai Pelayanan"
+                            class="btn-primary"
+                            invisible="state != 'waiting'"/>
+                    <button name="action_done" type="object" string="Selesai"
+                            class="btn-success"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Batalkan"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset ke Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,waiting,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Data Pasien">
+                            <field name="patient_id"/>
+                            <field name="patient_nik"/>
+                            <field name="patient_bpjs"/>
+                            <field name="payment_type"/>
+                        </group>
+                        <group string="Data Kunjungan">
+                            <field name="date"/>
+                            <field name="poli"/>
+                            <field name="doctor_id"/>
+                            <field name="queue_number"/>
+                        </group>
+                    </group>
+                    <group string="Rekam Medis" invisible="not medical_record_id">
+                        <field name="medical_record_id"/>
+                    </group>
+                    <group string="Catatan">
+                        <field name="notes" nolabel="1" placeholder="Catatan tambahan..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View: Antrian -->
+    <record id="view_queue_ticket_tree" model="ir.ui.view">
+        <field name="name">simkes.queue.ticket.tree</field>
+        <field name="model">simkes.queue.ticket</field>
+        <field name="arch" type="xml">
+            <tree string="Antrian Pasien"
+                  decoration-info="state == 'waiting'"
+                  decoration-warning="state == 'in_progress'"
+                  decoration-success="state == 'done'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="patient_id"/>
+                <field name="poli"/>
+                <field name="doctor_id"/>
+                <field name="payment_type"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'waiting'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View: Antrian -->
+    <record id="view_queue_ticket_search" model="ir.ui.view">
+        <field name="name">simkes.queue.ticket.search</field>
+        <field name="model">simkes.queue.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Cari Antrian">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <filter name="filter_today" string="Hari Ini"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_waiting" string="Menunggu"
+                        domain="[('state', '=', 'waiting')]"/>
+                <filter name="filter_in_progress" string="Sedang Dilayani"
+                        domain="[('state', '=', 'in_progress')]"/>
+                <separator/>
+                <filter name="filter_poli_umum" string="Poli Umum"
+                        domain="[('poli', '=', 'umum')]"/>
+                <filter name="filter_poli_gigi" string="Poli Gigi"
+                        domain="[('poli', '=', 'gigi')]"/>
+                <filter name="filter_poli_anak" string="Poli Anak"
+                        domain="[('poli', '=', 'anak')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_poli" string="Poli" context="{'group_by': 'poli'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Tanggal" context="{'group_by': 'date'}"/>
+                    <filter name="group_doctor" string="Dokter" context="{'group_by': 'doctor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action: Antrian Hari Ini -->
+    <record id="action_queue_today" model="ir.actions.act_window">
+        <field name="name">Antrian Hari Ini</field>
+        <field name="res_model">simkes.queue.ticket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_filter_today': 1}</field>
+    </record>
+
+    <!-- Action: Semua Antrian -->
+    <record id="action_queue_all" model="ir.actions.act_window">
+        <field name="name">Semua Antrian</field>
+        <field name="res_model">simkes.queue.ticket</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

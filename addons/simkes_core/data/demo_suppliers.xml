@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Supplier 1: Kimia Farma -->
+        <record id="supplier_kimia_farma" model="res.partner">
+            <field name="name">PBF Kimia Farma</field>
+            <field name="supplier_rank">1</field>
+            <field name="company_type">company</field>
+            <field name="phone">021-4288-5555</field>
+            <field name="street">Jl. Veteran No. 9</field>
+            <field name="city">Jakarta</field>
+        </record>
+
+        <!-- Supplier 2: Kalbe Farma -->
+        <record id="supplier_kalbe" model="res.partner">
+            <field name="name">PBF Kalbe Farma</field>
+            <field name="supplier_rank">1</field>
+            <field name="company_type">company</field>
+            <field name="phone">021-4287-3888</field>
+            <field name="street">Jl. Let. Jend. Suprapto Kav. 4</field>
+            <field name="city">Jakarta</field>
+        </record>
+
+        <!-- Supplier 3: Dexa Medica -->
+        <record id="supplier_dexa" model="res.partner">
+            <field name="name">PBF Dexa Medica</field>
+            <field name="supplier_rank">1</field>
+            <field name="company_type">company</field>
+            <field name="phone">022-603-3999</field>
+            <field name="street">Jl. Jend. Bambang Utoyo No. 138</field>
+            <field name="city">Palembang</field>
+        </record>
+
+        <!-- BPJS Kesehatan (untuk simulasi klaim pihak ketiga) -->
+        <record id="bpjs_partner" model="res.partner">
+            <field name="name">BPJS Kesehatan</field>
+            <field name="customer_rank">0</field>
+            <field name="company_type">company</field>
+            <field name="phone">1500400</field>
+            <field name="street">Jl. Let. Jend. Suprapto Kav. 20</field>
+            <field name="city">Jakarta</field>
+        </record>
+
+    </data>
+</odoo>

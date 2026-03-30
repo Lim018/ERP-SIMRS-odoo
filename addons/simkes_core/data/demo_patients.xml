@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Pasien 1: Ahmad Rizki (Skenario Demo A) -->
+        <record id="patient_ahmad" model="res.partner">
+            <field name="name">Ahmad Rizki</field>
+            <field name="is_patient">True</field>
+            <field name="nik">3578012345670001</field>
+            <field name="no_bpjs">0001234567890</field>
+            <field name="bpjs_status">aktif</field>
+            <field name="blood_type">A</field>
+            <field name="birth_date">1990-05-15</field>
+            <field name="gender">male</field>
+            <field name="phone">081234567890</field>
+            <field name="street">Jl. Airlangga No. 4-6</field>
+            <field name="city">Surabaya</field>
+            <field name="category_id" eval="[(4, ref('base.res_partner_category_0'))]"/>
+        </record>
+
+        <!-- Pasien 2: Siti Nurhaliza -->
+        <record id="patient_siti" model="res.partner">
+            <field name="name">Siti Nurhaliza</field>
+            <field name="is_patient">True</field>
+            <field name="nik">3578012345670002</field>
+            <field name="no_bpjs">0001234567891</field>
+            <field name="bpjs_status">aktif</field>
+            <field name="blood_type">B</field>
+            <field name="birth_date">1985-08-20</field>
+            <field name="gender">female</field>
+            <field name="phone">081234567891</field>
+            <field name="street">Jl. Dharmawangsa No. 10</field>
+            <field name="city">Surabaya</field>
+        </record>
+
+        <!-- Pasien 3: Budi Santoso -->
+        <record id="patient_budi" model="res.partner">
+            <field name="name">Budi Santoso</field>
+            <field name="is_patient">True</field>
+            <field name="nik">3578012345670003</field>
+            <field name="blood_type">O</field>
+            <field name="birth_date">1978-01-10</field>
+            <field name="gender">male</field>
+            <field name="phone">081234567892</field>
+            <field name="street">Jl. Mulyorejo No. 22</field>
+            <field name="city">Surabaya</field>
+        </record>
+
+        <!-- Pasien 4: Dewi Lestari -->
+        <record id="patient_dewi" model="res.partner">
+            <field name="name">Dewi Lestari</field>
+            <field name="is_patient">True</field>
+            <field name="nik">3578012345670004</field>
+            <field name="no_bpjs">0001234567893</field>
+            <field name="bpjs_status">nonaktif</field>
+            <field name="blood_type">AB</field>
+            <field name="birth_date">1995-12-03</field>
+            <field name="gender">female</field>
+            <field name="phone">081234567893</field>
+            <field name="street">Jl. Gubeng Kertajaya No. 5</field>
+            <field name="city">Surabaya</field>
+        </record>
+
+        <!-- Pasien 5: Randi Pratama -->
+        <record id="patient_randi" model="res.partner">
+            <field name="name">Randi Pratama</field>
+            <field name="is_patient">True</field>
+            <field name="nik">3578012345670005</field>
+            <field name="no_bpjs">0001234567894</field>
+            <field name="bpjs_status">aktif</field>
+            <field name="blood_type">B</field>
+            <field name="birth_date">2000-07-25</field>
+            <field name="gender">male</field>
+            <field name="phone">081234567894</field>
+            <field name="street">Jl. Raya Darmo No. 15</field>
+            <field name="city">Surabaya</field>
+        </record>
+
+        <!-- Dokter 1: dr. Andi Wijaya (Umum) -->
+        <record id="doctor_andi" model="res.partner">
+            <field name="name">dr. Andi Wijaya, Sp.PD</field>
+            <field name="is_doctor">True</field>
+            <field name="doctor_specialty">umum</field>
+            <field name="doctor_license">STR-2024-00001</field>
+            <field name="phone">081298765001</field>
+        </record>
+
+        <!-- Dokter 2: drg. Rina Sari (Gigi) -->
+        <record id="doctor_rina" model="res.partner">
+            <field name="name">drg. Rina Sari</field>
+            <field name="is_doctor">True</field>
+            <field name="doctor_specialty">gigi</field>
+            <field name="doctor_license">STR-2024-00002</field>
+            <field name="phone">081298765002</field>
+        </record>
+
+        <!-- Dokter 3: dr. Bambang, Sp.A (Anak) -->
+        <record id="doctor_bambang" model="res.partner">
+            <field name="name">dr. Bambang Sulistyo, Sp.A</field>
+            <field name="is_doctor">True</field>
+            <field name="doctor_specialty">anak</field>
+            <field name="doctor_license">STR-2024-00003</field>
+            <field name="phone">081298765003</field>
+        </record>
+
+    </data>
+</odoo>

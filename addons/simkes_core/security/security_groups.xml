@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Kategori Module -->
+        <record id="module_category_simkes" model="ir.module.category">
+            <field name="name">SEHATKAN SIMRS</field>
+            <field name="description">Sistem Informasi Manajemen Rumah Sakit</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- Group: Admin Loket -->
+        <record id="group_admin_loket" model="res.groups">
+            <field name="name">Admin Loket</field>
+            <field name="category_id" ref="module_category_simkes"/>
+            <field name="comment">Akses: Registrasi pasien, antrian digital</field>
+        </record>
+
+        <!-- Group: Dokter -->
+        <record id="group_dokter" model="res.groups">
+            <field name="name">Dokter</field>
+            <field name="category_id" ref="module_category_simkes"/>
+            <field name="comment">Akses: Rekam medis, resep, diagnosis</field>
+        </record>
+
+        <!-- Group: Farmasi -->
+        <record id="group_farmasi" model="res.groups">
+            <field name="name">Petugas Farmasi</field>
+            <field name="category_id" ref="module_category_simkes"/>
+            <field name="comment">Akses: Inventory, dispensing obat, purchase</field>
+        </record>
+
+        <!-- Group: Kasir -->
+        <record id="group_kasir" model="res.groups">
+            <field name="name">Kasir</field>
+            <field name="category_id" ref="module_category_simkes"/>
+            <field name="comment">Akses: Invoice, pembayaran</field>
+        </record>
+
+        <!-- Group: Manajemen -->
+        <record id="group_manajemen" model="res.groups">
+            <field name="name">Manajemen</field>
+            <field name="category_id" ref="module_category_simkes"/>
+            <field name="comment">Akses: Dashboard KPI, laporan</field>
+        </record>
+
+        <!-- Group: IT Admin -->
+        <record id="group_it_admin" model="res.groups">
+            <field name="name">IT Admin</field>
+            <field name="category_id" ref="module_category_simkes"/>
+            <field name="implied_ids" eval="[(4, ref('group_admin_loket')),
+                                              (4, ref('group_dokter')),
+                                              (4, ref('group_farmasi')),
+                                              (4, ref('group_kasir')),
+                                              (4, ref('group_manajemen'))]"/>
+            <field name="comment">Full access ke semua modul SIMRS</field>
+        </record>
+
+    </data>
+</odoo>

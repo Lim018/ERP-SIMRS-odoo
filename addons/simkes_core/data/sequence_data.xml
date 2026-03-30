@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Sequence: Kode Pasien -->
+        <record id="seq_patient" model="ir.sequence">
+            <field name="name">Kode Pasien SIMRS</field>
+            <field name="code">simkes.patient.sequence</field>
+            <field name="prefix">PSN-</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <!-- Sequence: Nomor Rekam Medis -->
+        <record id="seq_medical_record" model="ir.sequence">
+            <field name="name">Nomor Rekam Medis</field>
+            <field name="code">simkes.medical.record.sequence</field>
+            <field name="prefix">RM-%(y)s</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <!-- Sequence: Nomor Resep -->
+        <record id="seq_prescription" model="ir.sequence">
+            <field name="name">Nomor Resep</field>
+            <field name="code">simkes.prescription.sequence</field>
+            <field name="prefix">RX-%(y)s</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+    </data>
+</odoo>

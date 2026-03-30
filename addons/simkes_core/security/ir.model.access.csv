@@ -1,0 +1,18 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_queue_ticket_admin,simkes.queue.ticket admin,model_simkes_queue_ticket,group_admin_loket,1,1,1,1
+access_queue_ticket_dokter,simkes.queue.ticket dokter,model_simkes_queue_ticket,group_dokter,1,0,0,0
+access_queue_ticket_manajemen,simkes.queue.ticket manajemen,model_simkes_queue_ticket,group_manajemen,1,0,0,0
+access_queue_ticket_it,simkes.queue.ticket it,model_simkes_queue_ticket,group_it_admin,1,1,1,1
+access_medical_record_dokter,simkes.medical.record dokter,model_simkes_medical_record,group_dokter,1,1,1,1
+access_medical_record_admin,simkes.medical.record admin,model_simkes_medical_record,group_admin_loket,1,0,0,0
+access_medical_record_farmasi,simkes.medical.record farmasi,model_simkes_medical_record,group_farmasi,1,0,0,0
+access_medical_record_manajemen,simkes.medical.record manajemen,model_simkes_medical_record,group_manajemen,1,0,0,0
+access_medical_record_it,simkes.medical.record it,model_simkes_medical_record,group_it_admin,1,1,1,1
+access_medical_action_dokter,simkes.medical.action.line dokter,model_simkes_medical_action_line,group_dokter,1,1,1,1
+access_medical_action_farmasi,simkes.medical.action.line farmasi,model_simkes_medical_action_line,group_farmasi,1,0,0,0
+access_medical_action_it,simkes.medical.action.line it,model_simkes_medical_action_line,group_it_admin,1,1,1,1
+access_prescription_dokter,simkes.prescription dokter,model_simkes_prescription,group_dokter,1,1,1,1
+access_prescription_farmasi,simkes.prescription farmasi,model_simkes_prescription,group_farmasi,1,1,0,0
+access_prescription_admin,simkes.prescription admin,model_simkes_prescription,group_admin_loket,1,0,0,0
+access_prescription_manajemen,simkes.prescription manajemen,model_simkes_prescription,group_manajemen,1,0,0,0
+access_prescription_it,simkes.prescription it,model_simkes_prescription,group_it_admin,1,1,1,1

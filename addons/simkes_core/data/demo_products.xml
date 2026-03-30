@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Kategori Produk -->
+        <record id="categ_obat_oral" model="product.category">
+            <field name="name">Obat Oral</field>
+        </record>
+        <record id="categ_obat_injeksi" model="product.category">
+            <field name="name">Obat Injeksi</field>
+        </record>
+        <record id="categ_alkes" model="product.category">
+            <field name="name">Alat Kesehatan</field>
+        </record>
+        <record id="categ_tindakan" model="product.category">
+            <field name="name">Tindakan Medis</field>
+        </record>
+
+        <!-- === OBAT (Storable Product) === -->
+
+        <!-- 1. Amoxicillin 500mg -->
+        <record id="product_amoxicillin" model="product.template">
+            <field name="name">Amoxicillin 500mg</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_oral"/>
+            <field name="list_price">2500</field>
+            <field name="standard_price">1500</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Antibiotik spektrum luas</field>
+        </record>
+
+        <!-- 2. Paracetamol 500mg -->
+        <record id="product_paracetamol" model="product.template">
+            <field name="name">Paracetamol 500mg</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_oral"/>
+            <field name="list_price">1500</field>
+            <field name="standard_price">800</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Analgesik dan antipiretik</field>
+        </record>
+
+        <!-- 3. Omeprazole 20mg -->
+        <record id="product_omeprazole" model="product.template">
+            <field name="name">Omeprazole 20mg</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_oral"/>
+            <field name="list_price">3500</field>
+            <field name="standard_price">2000</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Inhibitor pompa proton untuk asam lambung</field>
+        </record>
+
+        <!-- 4. Cetirizine 10mg -->
+        <record id="product_cetirizine" model="product.template">
+            <field name="name">Cetirizine 10mg</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_oral"/>
+            <field name="list_price">2000</field>
+            <field name="standard_price">1200</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Antihistamin untuk alergi</field>
+        </record>
+
+        <!-- 5. Metformin 500mg -->
+        <record id="product_metformin" model="product.template">
+            <field name="name">Metformin 500mg</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_oral"/>
+            <field name="list_price">3000</field>
+            <field name="standard_price">1800</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Antidiabetik oral</field>
+        </record>
+
+        <!-- 6. Ceftriaxone Inj 1g -->
+        <record id="product_ceftriaxone" model="product.template">
+            <field name="name">Ceftriaxone Injeksi 1g</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_injeksi"/>
+            <field name="list_price">45000</field>
+            <field name="standard_price">30000</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Antibiotik injeksi sefalosporin generasi 3</field>
+        </record>
+
+        <!-- 7. NaCl 0.9% Infus 500ml -->
+        <record id="product_nacl" model="product.template">
+            <field name="name">NaCl 0.9% Infus 500ml</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_obat_injeksi"/>
+            <field name="list_price">18000</field>
+            <field name="standard_price">12000</field>
+            <field name="tracking">lot</field>
+            <field name="description_sale">Cairan infus isotonik</field>
+        </record>
+
+        <!-- 8. Sarung Tangan Latex (Alkes) -->
+        <record id="product_sarung_tangan" model="product.template">
+            <field name="name">Sarung Tangan Latex (box/100)</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_alkes"/>
+            <field name="list_price">75000</field>
+            <field name="standard_price">50000</field>
+            <field name="description_sale">Sarung tangan medis latex non-steril</field>
+        </record>
+
+        <!-- 9. Masker Medis (Alkes) -->
+        <record id="product_masker" model="product.template">
+            <field name="name">Masker Medis 3-Ply (box/50)</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_alkes"/>
+            <field name="list_price">45000</field>
+            <field name="standard_price">30000</field>
+            <field name="description_sale">Masker medis 3 lapis disposable</field>
+        </record>
+
+        <!-- 10. Alkohol Swab (Alkes) -->
+        <record id="product_alkohol_swab" model="product.template">
+            <field name="name">Alkohol Swab (box/100)</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="categ_alkes"/>
+            <field name="list_price">35000</field>
+            <field name="standard_price">22000</field>
+            <field name="description_sale">Kapas alkohol 70% untuk desinfeksi</field>
+        </record>
+
+        <!-- === TINDAKAN MEDIS (Service) === -->
+
+        <!-- Konsultasi Dokter Umum -->
+        <record id="service_konsultasi_umum" model="product.template">
+            <field name="name">Konsultasi Dokter Umum</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="categ_tindakan"/>
+            <field name="list_price">75000</field>
+            <field name="description_sale">Biaya konsultasi dokter umum per kunjungan</field>
+        </record>
+
+        <!-- Konsultasi Dokter Gigi -->
+        <record id="service_konsultasi_gigi" model="product.template">
+            <field name="name">Konsultasi Dokter Gigi</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="categ_tindakan"/>
+            <field name="list_price">100000</field>
+            <field name="description_sale">Biaya konsultasi dokter gigi per kunjungan</field>
+        </record>
+
+        <!-- Konsultasi Dokter Anak -->
+        <record id="service_konsultasi_anak" model="product.template">
+            <field name="name">Konsultasi Dokter Anak</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="categ_tindakan"/>
+            <field name="list_price">125000</field>
+            <field name="description_sale">Biaya konsultasi dokter spesialis anak per kunjungan</field>
+        </record>
+
+        <!-- Tindakan Medis Umum -->
+        <record id="service_tindakan_umum" model="product.template">
+            <field name="name">Tindakan Medis Umum</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="categ_tindakan"/>
+            <field name="list_price">50000</field>
+            <field name="description_sale">Biaya tindakan medis umum (injeksi, nebulizer, dll)</field>
+        </record>
+
+        <!-- Cabut Gigi -->
+        <record id="service_cabut_gigi" model="product.template">
+            <field name="name">Cabut Gigi</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="categ_tindakan"/>
+            <field name="list_price">250000</field>
+            <field name="description_sale">Biaya tindakan pencabutan gigi</field>
+        </record>
+
+    </data>
+</odoo>
